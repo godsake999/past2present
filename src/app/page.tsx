@@ -94,7 +94,7 @@ function formatCount(count: number): string {
   return count.toString() + "+";
 }
 
-// Generate random particles (Move to client or keep as static render)
+// Generate random particles
 function generateParticles() {
   const particles = [];
   for (let i = 0; i < 50; i++) {
@@ -224,6 +224,31 @@ export default async function Home() {
             </div>
           </div>
 
+          {/* AI Course Advertisement Section */}
+          <div className="glass-card p-8 mb-8 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              <div className="text-6xl">🤖</div>
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-4 relative z-10">
+              Master the Art of <span className="text-gradient">AI Video Creation</span>
+            </h2>
+            <p className="text-gray-300 text-lg mb-6 leading-relaxed relative z-10">
+              Interested in making engaging historical and scientific videos like these?
+              We offer comprehensive **AI Training Courses** to help you build your own channel from scratch.
+            </p>
+            <div className="flex flex-wrap gap-4 relative z-10">
+              <a
+                href="mailto:kado.genius@gmail.com"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-blue-700 rounded-xl text-white font-semibold hover:scale-105 transition-all shadow-lg shadow-cyan-900/20"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+                  <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Inquire Now
+              </a>
+            </div>
+          </div>
+
           {/* Content Categories Section */}
           <div className="glass-card p-6 sm:p-8 mb-8">
             <h2 className="text-2xl font-bold text-center mb-6 text-white">
@@ -280,6 +305,29 @@ export default async function Home() {
                 </svg>
                 View All Videos
               </a>
+            </div>
+          </div>
+
+          {/* Contact Section */}
+          <div className="glass-card p-8 mb-8 text-center">
+            <h2 className="text-2xl font-bold text-white mb-6">
+              Get in <span className="text-gradient">Touch</span>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="p-6 rounded-2xl bg-slate-800/40 border border-white/5 hover:border-white/10 transition-colors">
+                <div className="text-3xl mb-3">📧</div>
+                <h3 className="text-lg font-semibold text-white mb-2">Email</h3>
+                <a href="mailto:kado.genius@gmail.com" className="text-cyan-400 hover:text-cyan-300 break-all">
+                  kado.genius@gmail.com
+                </a>
+              </div>
+              <div className="p-6 rounded-2xl bg-slate-800/40 border border-white/5 hover:border-white/10 transition-colors">
+                <div className="text-3xl mb-3">📱</div>
+                <h3 className="text-lg font-semibold text-white mb-2">Phone</h3>
+                <a href="tel:+959420767464" className="text-cyan-400 hover:text-cyan-300">
+                  +95 9 420 767464
+                </a>
+              </div>
             </div>
           </div>
 
