@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Vibrant Color Palette */
+  --sunset-orange: #FF6B35;
+  --golden-yellow: #F7C531;
+  --electric-blue: #3B82F6;
+  --cyan: #06B6D4;
+  --deep-navy: #0F172A;
+  --dark-surface: #1E293B;
+  --muted-text: #94A3B8;
+  
+  --background: #0F172A;
+  --foreground: #FFFFFF;
 }
 
 @theme inline {
@@ -12,15 +21,188 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Animated gradient background */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+  overflow: hidden;
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+              radial-gradient(ellipse at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+  animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(2%, 2%) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1%, 3%) rotate(-1deg);
+  }
+  75% {
+    transform: translate(1%, -2%) rotate(0.5deg);
+  }
+}
+
+/* Particle stars effect */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+}
+
+/* Social link button styles */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--sunset-orange), var(--golden-yellow));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(255, 107, 53, 0.4);
+  border-color: transparent;
+}
+
+.social-link:hover::before {
+  opacity: 1;
+}
+
+.social-link > * {
+  position: relative;
+  z-index: 1;
+}
+
+.social-link .icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* YouTube specific */
+.social-link.youtube:hover {
+  box-shadow: 0 20px 40px -15px rgba(255, 0, 0, 0.4);
+}
+
+.social-link.youtube::before {
+  background: linear-gradient(135deg, #FF0000, #CC0000);
+}
+
+/* TikTok specific */
+.social-link.tiktok:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 242, 234, 0.4);
+}
+
+.social-link.tiktok::before {
+  background: linear-gradient(135deg, #00F2EA, #FF0050);
+}
+
+/* Facebook specific */
+.social-link.facebook:hover {
+  box-shadow: 0 20px 40px -15px rgba(24, 119, 242, 0.4);
+}
+
+.social-link.facebook::before {
+  background: linear-gradient(135deg, #1877F2, #0D5DC9);
+}
+
+/* Logo glow effect */
+.logo-glow {
+  filter: drop-shadow(0 0 30px rgba(255, 107, 53, 0.3));
+  animation: logoFloat 6s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #FF6B35, #F7C531);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .social-link {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+  
+  .social-link .icon {
+    width: 28px;
+    height: 28px;
+  }
 }
